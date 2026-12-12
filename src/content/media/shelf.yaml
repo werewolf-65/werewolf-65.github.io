@@ -1,19 +1,19 @@
 # Reading & watching. kind: book | film | series. `by` and `note` are optional.
 # Every item needs a unique id. Order here is the order on the page.
-- id: sample-book
-  title: "[Book you're reading]"
+- id: 1
+  title: "Metamorphosis"
   kind: book
-  by: "[Author]"
-  note: "[One line on how it's going.]"
-- id: sample-book-2
-  title: "[Another book]"
+  by: "Franz Kafka"
+  note: "Bizzare.. yet somewhat relatable."
+- id: kots_0
+  title: "Kafka On the Shore"
   kind: book
-  by: "[Author]"
-- id: sample-film
-  title: "[A film you watched]"
+  by: "Haruki Murakami"
+- id: sample-film-0
+  title: "Holiday"
   kind: film
-  by: "[Director]"
-  note: "[One-line thought.]"
-- id: sample-series
-  title: "[A series you're watching]"
+  by: "Nancy Meyers"
+  note: "I need a holiday."
+- id: sample-series-0
+  title: "One Piece"
   kind: series
