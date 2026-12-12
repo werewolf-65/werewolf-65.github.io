@@ -1,7 +1,8 @@
 # werewolf-65.github.io
 
-Personal site on a single page: work, photographs, travel stories, poems, a journal note for the day with a Song of the Day, and what I'm reading and watching.
+Personal site for Sailesh Shrestha / werewolf
 Built with [Astro](https://astro.build), deployed to GitHub Pages by `.github/workflows/deploy.yml`.
+
 
 ## Run it
 
