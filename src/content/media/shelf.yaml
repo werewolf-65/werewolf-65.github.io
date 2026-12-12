@@ -1,0 +1,19 @@
+# Reading & watching. kind: book | film | series. `by` and `note` are optional.
+# Every item needs a unique id. Order here is the order on the page.
+- id: sample-book
+  title: "[Book you're reading]"
+  kind: book
+  by: "[Author]"
+  note: "[One line on how it's going.]"
+- id: sample-book-2
+  title: "[Another book]"
+  kind: book
+  by: "[Author]"
+- id: sample-film
+  title: "[A film you watched]"
+  kind: film
+  by: "[Director]"
+  note: "[One-line thought.]"
+- id: sample-series
+  title: "[A series you're watching]"
+  kind: series

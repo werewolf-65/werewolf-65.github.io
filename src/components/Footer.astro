@@ -1,0 +1,49 @@
+---
+import { nav, site } from '../data/site';
+import { url } from '../lib/format';
+import { getSongs } from '../lib/content';
+
+const [song] = await getSongs();
+const year = new Date().getUTCFullYear();
+const built = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date());
+const onHome = (Astro.url.pathname.replace(/\/$/, '') || '/') === '/';
+const href = (h: string) => (h.startsWith('#') && !onHome ? url(`/${h}`) : h);
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="stack" style="--stack: 0.5rem">
+      <p class="kicker">On this page</p>
+      <ul>
+        {nav.filter((i) => !i.external).map((i) => <li><a class="mark-link" href={href(i.href)}>{i.label}</a></li>)}
+        <li><a class="mark-link" href={href('#writing')}>Writing</a></li>
+      </ul>
+    </div>
+    <div class="stack" style="--stack: 0.5rem">
+      <p class="kicker">Elsewhere</p>
+      <ul>
+        <li><a class="mark-link" href={site.blogUrl} rel="me noopener" target="_blank">Medium ↗</a></li>
+        <li><a class="mark-link" href={site.links.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
+        {site.links.github && <li><a class="mark-link" href={site.links.github} rel="me noopener" target="_blank">GitHub ↗</a></li>}
+      </ul>
+    </div>
+    {song && (
+      <div class="stack" style="--stack: 0.5rem">
+        <p class="kicker accent">Now playing</p>
+        <p><span class="title">{song.data.track}</span><br /><span class="muted">{song.data.artist}</span></p>
+      </div>
+    )}
+  </div>
+  <div class="wrap colophon mono muted">
+    <span>© {year} {site.name}</span>
+    <a class="mark-link" href={href('#hello')}>Back to top ↑</a>
+    <span>Last tended {built}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--ink); padding-block: var(--space-l) var(--space-m); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-m); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-1); }
+  .colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: var(--space-l); }
+</style>

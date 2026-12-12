@@ -1,0 +1,31 @@
+---
+import Section from '../Section.astro';
+import Gallery from '../Gallery.astro';
+import { getAlbums } from '../../lib/content';
+import { site } from '../../data/site';
+import { monthYear } from '../../lib/format';
+
+const albums = await getAlbums();
+---
+<Section id="photos" index="04" kicker="Photos" title="Contact sheet." lede="Albums from walks, trips and slow afternoons. Click a frame to see it large.">
+  <p slot="actions"><a class="mark-link" href={site.links.instagram} target="_blank" rel="noopener">More on Instagram — @corazon__clickz ↗</a></p>
+  <div class="albums">
+    {albums.map((a) => (
+      <div class="album">
+        <div class="album-head">
+          <h3>{a.data.title}</h3>
+          <p class="mono muted">{a.data.location && `${a.data.location} · `}{monthYear(a.data.date)} · {a.data.photos.length} frames</p>
+          {a.data.description && <p class="muted">{a.data.description}</p>}
+        </div>
+        <Gallery photos={a.data.photos} id={a.id} fallbackLocation={a.data.location} />
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .albums { display: grid; gap: var(--space-l); }
+  .album { display: grid; gap: 1.25rem; }
+  .album-head { display: grid; gap: 0.35rem; }
+  h3 { font-size: var(--step-3); }
+</style>

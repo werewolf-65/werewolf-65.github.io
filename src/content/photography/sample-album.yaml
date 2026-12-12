@@ -1,0 +1,20 @@
+# One file per album. Photos go in src/assets/photos/<album>/. EXIF is optional, typed by hand.
+title: "Sample album"
+date: 2026-11-20
+location: "[City]"
+description: "Placeholder frames: replace with your photos and edit this file."
+coverIndex: 0
+photos:
+  - src: ../../assets/photos/sample-album/01.jpg
+    alt: "Placeholder photo one"
+    caption: "A caption, set large in the lightbox."
+    featured: true
+    exif: { camera: "[Camera]", lens: "[Lens]", focal: "35mm", aperture: "f/2", shutter: "1/250s", iso: 200 }
+  - src: ../../assets/photos/sample-album/02.jpg
+    alt: "Placeholder photo two (portrait)"
+    exif: { camera: "[Camera]", aperture: "f/5.6", shutter: "1/60s", iso: 400 }
+  - src: ../../assets/photos/sample-album/03.jpg
+    alt: "Placeholder photo three"
+    location: "Overrides the album location"
+  - src: ../../assets/photos/sample-album/04.jpg
+    alt: "Placeholder photo four (panorama)"

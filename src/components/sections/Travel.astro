@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Section from '../Section.astro';
+import { fullDate } from '../../lib/format';
+
+const stories = await Promise.all((await getStories()).map(async (s) => ({ s, Content: (await render(s)).Content })));
+---
+<Section id="travel" index="05" kicker="Travel" title="Field notes from elsewhere." lede="Stories with photographs, routes and the small details worth writing down.">
+  <div class="stories">
+    {stories.map(({ s, Content }) => {
+      const { title, date, location, coords, route, cover, coverAlt, summary } = s.data;
+      const mapHref = coords && `https://www.openstreetmap.org/?mlat=${coords[0]}&mlon=${coords[1]}#map=11/${coords[0]}/${coords[1]}`;
+      return (
+        <article class="story" id={`travel-${s.id}`}>
+          <Picture src={cover} alt={coverAlt} widths={[600, 1000, 1600]} sizes="(min-width: 76rem) 76rem, 100vw" formats={['avif', 'webp']} class="cover" />
+          <div class="layout">
+            <aside class="notes mono" aria-label="Trip details">
+              <dl>
+                <div><dt>Date</dt><dd>{fullDate(date)}</dd></div>
+                <div><dt>Where</dt><dd>{mapHref ? <a class="mark-link" href={mapHref} target="_blank" rel="noopener">⌖ {location} ↗</a> : `⌖ ${location}`}</dd></div>
+                {route.length > 0 && <div><dt>Route</dt><dd><ol class="route">{route.map((stop) => <li>{stop}</li>)}</ol></dd></div>}
+              </dl>
+            </aside>
+            <div class="main">
+              <h3>{title}</h3>
+              <p class="lede">{summary}</p>
+              <details>
+                <summary><span class="open">Read the story ↓</span><span class="close">Close the story ↑</span></summary>
+                <div class="prose story-body"><Content /></div>
+              </details>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</Section>
+
+<style>
+  .stories { display: grid; gap: var(--space-l); }
+  .story { display: grid; gap: var(--space-m); scroll-margin-top: 4.5rem; }
+  .story :global(.cover) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: var(--radius); }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-l); align-items: start; }
+  .main { display: grid; gap: 1rem; }
+  h3 { font-size: var(--step-3); }
+  .notes { color: var(--muted); }
+  dl { margin: 0; display: grid; gap: 1rem; }
+  dt { text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-size: 0.6875rem; margin-bottom: 0.2rem; }
+  dd { margin: 0; color: var(--ink); }
+  .route { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 1px dashed var(--accent); display: grid; gap: 0.35rem; }
+  .route li { position: relative; }
+  .route li::before { content: ''; position: absolute; left: calc(-0.9rem - 4px); top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  summary { cursor: pointer; list-style: none; display: inline-block; font-weight: 600; padding: 0.6rem 1.1rem; border: 1px solid var(--ink); border-radius: 999px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--block); color: var(--on-block); }
+  details .close, details[open] .open { display: none; }
+  details[open] .close { display: inline; }
+  .story-body { margin-top: var(--space-m); font-size: 1.125rem; }
+  @media (max-width: 52rem) {
+    .layout { grid-template-columns: 1fr; }
+    .notes { padding: 1.25rem; background: var(--mist); border-radius: var(--radius); }
+  }
+</style>

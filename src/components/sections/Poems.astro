@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Section from '../Section.astro';
+import { getPoems } from '../../lib/content';
+import { shortDate } from '../../lib/format';
+
+const poems = await Promise.all((await getPoems()).map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<Section id="poems" index="06" kicker="Poems" title="Short things, written slowly." tone="mist">
+  <div class="poems">
+    {poems.map(({ p, Content }, i) => (
+      <details class="poem" open={i === 0} id={`poem-${p.id}`}>
+        <summary>
+          <span class="title">{p.data.title}</span>
+          <span class="mono muted">{shortDate(p.data.date)}</span>
+        </summary>
+        <div class="verse">
+          {p.data.epigraph && <p class="epigraph">{p.data.epigraph}</p>}
+          <Content />
+        </div>
+      </details>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .poems { max-width: 36rem; }
+  .poem { border-bottom: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
+  .poem:first-child { border-top: 1px solid var(--rule); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1.1rem; }
+  summary::-webkit-details-marker { display: none; }
+  .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-2); font-style: italic; line-height: 1.2; }
+  summary:hover .title { background: linear-gradient(transparent 60%, var(--marker) 60%); }
+  .poem[open] .title { color: var(--accent); }
+  .verse { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.7rem); line-height: 1.6; padding-bottom: var(--space-m); }
+  .verse :global(p) { white-space: pre-line; margin: 0; }
+  .verse :global(p + p) { margin-top: 1.5em; }
+  .verse :global(em) { color: var(--accent); }
+  .epigraph { font-style: italic; color: var(--muted); font-size: 0.85em; }
+</style>

@@ -1,0 +1,57 @@
+---
+import { nav, site } from '../data/site';
+import { url } from '../lib/format';
+
+// On the home page links are plain "#section"; elsewhere (404) they point back home.
+const onHome = (Astro.url.pathname.replace(/\/$/, '') || '/') === '/';
+const href = (h: string) => (h.startsWith('#') && !onHome ? url(`/${h}`) : h);
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={onHome ? '#hello' : url('/')} aria-label={`${site.name} — top of page`}>
+      <span class="dot" aria-hidden="true"></span>
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a
+              href={href(item.href)}
+              class:list={['pill', { ext: item.external }]}
+              {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              {item.label}{item.external && <span aria-hidden="true"> ↗</span>}
+              {item.external && <span class="visually-hidden"> (opens Medium)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 5; padding-block: 0.9rem;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+  }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .brand:hover { color: var(--ink); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transition: transform 0.3s ease; }
+  .brand:hover .dot { transform: scale(1.35); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.125rem; list-style: none; margin: 0; padding: 0; }
+  .pill { display: inline-block; padding: 0.45rem 0.8rem; border-radius: 999px; color: var(--ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; transition: background-color 0.15s ease; }
+  .pill:hover { background: var(--mist); color: var(--ink); }
+  .pill.ext { background: var(--block); color: var(--on-block); margin-left: 0.5rem; }
+  .pill.ext:hover { background: var(--accent); color: var(--on-accent); }
+  @media (max-width: 40rem) {
+    .site-header { position: static; }
+    nav { width: 100%; }
+    .pill { padding-inline: 0.6rem; }
+    .pill.ext { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import JournalCard from '../JournalCard.astro';
+import { site } from '../../data/site';
+// Replace this file with your own photo. It is cropped to a circle, so a centred face works best.
+import portrait from '../../assets/portrait.jpeg';
+
+// "[[phrase]]" in site.hello becomes the highlighted phrase.
+const [before, marked, after] = site.hello.split(/\[\[|\]\]/);
+---
+<section id="hello" class="wrap hero grid-12" aria-label="Introduction">
+  <div class="intro">
+    <p class="kicker accent">01 — Hello</p>
+    <h1>I’m {site.name}. {before}{marked && <span class="marked">{marked}</span>}{after}</h1>
+    <p class="lede">{site.role} at {site.company} · {site.city}</p>
+  </div>
+  <div class="journal"><JournalCard /></div>
+  <figure class="portrait">
+    <Picture
+      src={portrait}
+      alt={site.portraitAlt}
+      widths={[240, 400, 640]}
+      sizes="(max-width: 56rem) 10rem, 16rem"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-l);
+    align-items: center; row-gap: var(--space-m);
+    scroll-margin-top: 4.5rem;
+  }
+  .intro { grid-column: 1 / span 8; grid-row: 1; display: grid; gap: 1rem; }
+  .journal { grid-column: 1 / span 6; grid-row: 2; }
+  .portrait { grid-column: 10 / -1; grid-row: 1 / span 2; justify-self: end; width: min(100%, 16rem); margin: 0; }
+  .portrait :global(img) {
+    width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+    border-radius: 50%; display: block;
+    box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--rule);
+  }
+  h1 { font-size: var(--step-4); line-height: 1.06; max-width: 20ch; }
+  @media (max-width: 56rem) {
+    .intro, .journal, .portrait { grid-column: 1 / -1; grid-row: auto; }
+    .portrait { order: -1; justify-self: start; width: 9rem; }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import Section from '../Section.astro';
+// Edit the text and facts in src/data/about.md.
+import { Content, frontmatter } from '../../data/about.md';
+
+type Fact = { label: string; value: string; href?: string };
+const facts: Fact[] = frontmatter.facts ?? [];
+---
+<Section id="about" index="02" kicker="About" title="About myself.">
+  <div class="grid-12 about">
+    <div class="prose text"><Content /></div>
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map((f) => (
+          <div>
+            <dt class="kicker">{f.label}</dt>
+            <dd>{f.href ? <a class="mark-link" href={f.href} target="_blank" rel="noopener">{f.value}</a> : f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+</Section>
+
+<style>
+  .about { align-items: start; }
+  .text { grid-column: span 7; }
+  .facts { grid-column: 9 / -1; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--ink); }
+  .facts div { padding-block: 0.7rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.15rem; }
+  dd { margin: 0; }
+  @media (max-width: 56rem) { .text, .facts { grid-column: 1 / -1; } }
+</style>

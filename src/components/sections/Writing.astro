@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../Section.astro';
+import { site } from '../../data/site';
+import { monthYear } from '../../lib/format';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+---
+<Section id="writing" index="06" kicker="Writing" title="From the blog.">
+  <p slot="actions"><a class="mark-link" href={site.blogUrl} target="_blank" rel="noopener">All posts on Medium ↗</a></p>
+  {posts.length > 0 && (
+    <ul class="posts" role="list">
+      {posts.map((p) => (
+        <li>
+          <a href={p.data.link} target="_blank" rel="noopener">
+            <span class="mono muted">{monthYear(p.data.date)}</span>
+            <span class="post-title">{p.data.title}</span>
+            <span class="excerpt muted">{p.data.excerpt}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Section>
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-m); }
+  .posts a { display: grid; gap: 0.5rem; color: var(--ink); padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .post-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.15; }
+  .posts a:hover .post-title { color: var(--accent); }
+  .excerpt { font-size: 0.9375rem; }
+</style>

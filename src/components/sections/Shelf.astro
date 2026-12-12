@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../Section.astro';
+
+const items = await getCollection('media');
+const lists = [
+  { label: 'Reading', items: items.filter((i) => i.data.kind === 'book') },
+  { label: 'Watching', items: items.filter((i) => i.data.kind !== 'book') },
+].filter((l) => l.items.length > 0);
+---
+<Section id="shelf" index="05" kicker="Shelf" title="Reading & watching.">
+  <div class="lists">
+    {lists.map((list) => (
+      <div class="list">
+        <h3 class="kicker">{list.label}</h3>
+        <ul role="list">
+          {list.items.map(({ data }) => (
+            <li>
+              <p class="title">
+                {data.link ? <a class="mark-link" href={data.link} target="_blank" rel="noopener">{data.title}</a> : data.title}
+                {data.by && <span class="by"> — {data.by}</span>}
+                {data.kind === 'series' && <span class="mono muted"> · series</span>}
+              </p>
+              {data.note && <p class="note muted">{data.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-l); }
+  .list { display: grid; gap: 1rem; align-content: start; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  li { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.25rem; }
+  .title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.15; }
+  .by { color: var(--muted); font-size: 0.8em; }
+  .note { font-size: 0.9375rem; }
+</style>

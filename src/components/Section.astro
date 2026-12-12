@@ -1,0 +1,22 @@
+---
+interface Props { id: string; index: string; kicker: string; title?: string; lede?: string; tone?: 'plain' | 'mist' }
+const { id, index, kicker, title, lede, tone = 'plain' } = Astro.props;
+---
+<section id={id} class:list={['section', tone]} aria-labelledby={title ? `${id}-title` : undefined}>
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker accent">{index} — {kicker}</p>
+      {title && <h2 id={`${id}-title`}>{title}</h2>}
+      {lede && <p class="lede">{lede}</p>}
+      <slot name="actions" />
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-xl); border-top: 1px solid var(--ink); scroll-margin-top: 4.5rem; }
+  .section.mist { background: var(--mist); }
+  .head { display: grid; gap: 0.6rem; justify-items: start; margin-bottom: var(--space-l); }
+  h2 { font-size: var(--step-4); max-width: 22ch; }
+</style>

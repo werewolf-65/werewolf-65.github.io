@@ -1,0 +1,17 @@
+---
+interface Props { exif?: { camera?: string; lens?: string; focal?: string; aperture?: string; shutter?: string; iso?: number }; location?: string }
+const { exif = {}, location } = Astro.props;
+const parts = [exif.focal, exif.aperture, exif.shutter, exif.iso && `ISO ${exif.iso}`].filter(Boolean);
+const gear = [exif.camera, exif.lens].filter(Boolean).join(' · ');
+---
+{(parts.length > 0 || gear || location) && (
+  <dl class="exif mono">
+    {gear && <div><dt class="visually-hidden">Camera</dt><dd>{gear}</dd></div>}
+    {parts.length > 0 && <div><dt class="visually-hidden">Settings</dt><dd>{parts.join(' · ')}</dd></div>}
+    {location && <div><dt class="visually-hidden">Location</dt><dd>⌖ {location}</dd></div>}
+  </dl>
+)}
+<style>
+  .exif { margin: 0; display: grid; gap: 0.15rem; color: var(--muted); }
+  dd { margin: 0; }
+</style>

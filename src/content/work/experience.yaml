@@ -1,0 +1,17 @@
+# Newest first is automatic (sorted by start). Omit `end` for your current role.
+- id: current-role
+  role: "[Your role]"
+  org: "[Company]"
+  location: "[City] · Remote"
+  start: 2024-03-01
+  highlights:
+    - "[Outcome you're proud of, with a number if you have one.]"
+    - "[Second highlight.]"
+  stack: ["[Tool]", "[Tool]"]
+- id: previous-role
+  role: "[Previous role]"
+  org: "[Previous company]"
+  start: 2021-06-01
+  end: 2024-02-01
+  highlights:
+    - "[Highlight.]"

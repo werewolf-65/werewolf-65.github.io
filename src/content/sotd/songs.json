@@ -1,0 +1,19 @@
+[
+  {
+    "id": "2026-12-12",
+    "date": "2026-12-12",
+    "track": "Under Pressure",
+    "artist": "Queen & David Bowie",
+    "album": "",
+    "note": "Sample entry: replace with your own line on why this song is playing today.",
+    "spotify": "https://music.youtube.com/watch?v=a01QQZyl-_I",
+    "embed": false
+  },
+  {
+    "id": "2026-12-11",
+    "date": "2026-12-11",
+    "track": "[Track title]",
+    "artist": "[Artist]",
+    "note": "Older songs appear in the archive at /sotd. Add future dates to queue songs; the daily build rolls them over."
+  }
+]

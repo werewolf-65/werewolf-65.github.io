@@ -1,0 +1,204 @@
+/* ───────────────────────────────────────────────────────────────────
+   Field Notes — maroon. All colour and type decisions live in :root;
+   swap the accent block to re-theme the whole site.
+   ─────────────────────────────────────────────────────────────────── */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/work-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #ffffff;
+  --ink: #0b0b0f;
+  --muted: #4a4a55;
+  --rule: #e7e4e5;
+  --accent: #7a1f2e;
+  --accent-hover: #591622;
+  --on-accent: #ffffff;
+  --on-accent-muted: #f5d9de;
+  --marker: #f0cdd3;
+  --mist: #fbf0f3;
+  --block: #0b0b0f; /* solid black "live" blocks */
+  --on-block: #ffffff;
+  --on-block-muted: #bdbdc7;
+  --block-accent: #e39aa7;
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-body: 'Work Sans Variable', 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 500; /* Cormorant is delicate; 500–600 reads best on screen */
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(1.9rem, 1.45rem + 1.6vw, 2.5rem);
+  --step-4: clamp(2.25rem, 1.6rem + 2.4vw, 3.1rem);
+  --step-5: clamp(2.75rem, 1.9rem + 3.4vw, 4rem);
+
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+
+  --measure: 68ch;
+  --wide: 76rem;
+  --radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b0b0f;
+    --ink: #f4f4f6;
+    --muted: #a9a9b4;
+    --rule: #26262e;
+    --accent: #e39aa7;
+    --accent-hover: #f0b8c2;
+    --on-accent: #0b0b0f;
+    --on-accent-muted: #3a1219;
+    --marker: rgba(227, 154, 167, 0.3);
+    --mist: #1a1215;
+    --block: #f4f4f6;
+    --on-block: #0b0b0f;
+    --on-block-muted: #4a4a55;
+    --block-accent: #7a1f2e;
+  }
+}
+
+@view-transition { navigation: auto; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-size: var(--step-0); }
+main { flex: 1; }
+
+img, picture, svg, video { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1.06; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); }
+p { margin: 0; text-wrap: pretty; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+/* Highlighter sweep: draws left → right under the link on hover. */
+.mark-link, .prose a {
+  color: inherit;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 0% 0.5em;
+  transition: background-size 0.25s ease;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, currentColor 30%, transparent);
+}
+.mark-link:hover, .prose a:hover { color: inherit; background-size: 100% 0.5em; }
+.marked { background: linear-gradient(transparent 60%, var(--marker) 60%); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+::selection { background: var(--marker); color: var(--ink); }
+
+/* Layout helpers */
+.wrap { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
+.narrow { width: min(100% - 2.5rem, var(--measure)); margin-inline: auto; }
+.stack > * + * { margin-top: var(--stack, 1.25rem); }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-m); }
+.grid-12 > * { min-width: 0; }
+@media (max-width: 36rem) {
+  .grid-12 { grid-template-columns: minmax(0, 1fr); }
+  .grid-12 > * { grid-column: 1 / -1 !important; }
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kicker.accent { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: var(--step--1); }
+.muted { color: var(--muted); }
+.lede { font-size: var(--step-1); color: var(--muted); max-width: 40rem; }
+
+/* Status stamp */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15em 0.55em;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--accent);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Tilt is reserved for the garden; respects reduced motion. */
+.tilt-l { transform: rotate(-1deg); }
+.tilt-r { transform: rotate(1deg); }
+.tilt-l, .tilt-r { transition: transform 0.2s ease; }
+.tilt-l:hover, .tilt-r:hover { transform: rotate(0deg) translateY(-2px); }
+
+/* Graph paper background for the garden's "working" surfaces */
+.graph {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Long-form prose (travel stories, project write-ups) */
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: 1.4em; }
+.prose h2 { font-size: var(--step-3); margin-top: 2.2em; }
+.prose h3 { font-size: var(--step-2); margin-top: 1.8em; }
+.prose img { width: 100%; border-radius: var(--radius); }
+.prose figure, .prose p:has(> img:only-child) { margin-block: 2.5em; }
+.prose blockquote {
+  /* "Field note" aside: start a blockquote with **Field note** */
+  margin-inline: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--mist);
+  border-radius: var(--radius);
+  font-size: 0.95em;
+}
+.prose blockquote strong:first-child {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 3em; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--mist); padding: 0.1em 0.35em; border-radius: var(--radius); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  @view-transition { navigation: none; }
+  .tilt-l, .tilt-r { transform: none; }
+}

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/format';
+---
+<Base title="Not found">
+  <section class="wrap lost">
+    <p class="kicker accent">404 — Off the map</p>
+    <h1>This page wandered off.</h1>
+    <p class="lede">Try the <a class="mark-link" href={url('/')}>front door</a> or the <a class="mark-link" href={url('/travel')}>travel stories</a>, which are about getting lost on purpose.</p>
+  </section>
+</Base>
+<style>
+  .lost { padding-block: var(--space-xl); display: grid; gap: 1.5rem; }
+</style>
