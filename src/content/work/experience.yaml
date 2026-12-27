@@ -1,17 +1,21 @@
 # Newest first is automatic (sorted by start). Omit `end` for your current role.
 - id: current-role
-  role: "[Your role]"
-  org: "[Company]"
-  location: "[City] · Remote"
-  start: 2024-03-01
+  role: "L3 Solutions Engineer"
+  org: "Guardsix"
+  location: "Lalitpur"
+  start: 2026-11-01
   highlights:
-    - "[Outcome you're proud of, with a number if you have one.]"
-    - "[Second highlight.]"
-  stack: ["[Tool]", "[Tool]"]
+    - "End-to-End Escalation Resolution for complex cases handed over by Support team e.g. residue files left over in NFS during the retention of indexes and logs (NFS silly renaming)"
+  #highlights:
+    #- "End-to-End Escalation Resolution: Serve as the final technical escalation point for complex cases handed over by L1/L2 support across all product lines, taking ownership from root-cause analysis and reproduction to final fix."
+    #- "Direct Production Patching: Debug escalated source-code defects and commit/push production-ready resolutions directly to the main project repositories, eliminating handoff delays between support and core R&D teams."
+  stack: ["Linux", "Python", "Java", "Go", "Bash"]
 - id: previous-role
-  role: "[Previous role]"
-  org: "[Previous company]"
-  start: 2021-06-01
-  end: 2024-02-01
+  role: "Solutions Engineer"
+  org: "Guardsix/Logpoint"
+  start: 2022-02-16
+  end: 2026-11-01
   highlights:
-    - "[Highlight.]"
+    - "Delivered root cause analysis and emergency fixes for technical product bugs in customer environments"
+    - "Used tools such as profilers, heap dump analyzers, gcore dumps, syscall tracers, etc to pinpoint hidden edge cases leading to critical service failures. For instance, memory overgrowth inside a Wazuh cluster process leading the container and even host server to fail due to Out Of Memory (OOM)"
+    - "Contributed to internal knowledge base by documenting best troubleshooting practices to use against not-so-obvious scenarios for e.g. time anomalies in the logs, martian packets handling, patch installation failures, etc."
