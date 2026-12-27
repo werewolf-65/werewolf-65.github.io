@@ -23,7 +23,7 @@ export const site = {
   // Skills on /work, grouped. Keep each list short.
   skills: {
     Languages: ['Bash','Python','C','Java'],
-    Tools: ['[Tool]', '[Tool]'],
+    Tools: ['strace', 'async-profiler','visualvm','arthas','gdb','jdb'],
     //Practices: ['[Practice]', '[Practice]'],
   } as Record<string, string[]>,
 };

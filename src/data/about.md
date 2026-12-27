@@ -6,7 +6,7 @@ facts:
   - label: Day job
     value: 'L3 Support Engineer at Guardsix'
   - label: Off the clock
-    value: 'Photography, travel, poems'
+    value: 'Guitar, Photography, Reading, Writing, Movies and anime, Travel, Long walks, Football, Table Tennis'
   - label: Say hello
     value: 'Instagram @corazon__clickz'
     href: 'https://www.instagram.com/corazon__clickz/'
