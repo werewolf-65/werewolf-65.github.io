@@ -1,5 +1,15 @@
 [
   {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "track": "How can I tell you",
+    "artist": "Cat Stevens",
+    "album": "",
+    "note": "Sample entry: replace with your own line on why this song is playing today.",
+    "spotify": "https://youtu.be/vEsfQy1zy7Y",
+    "embed": false
+  },
+  {
     "id": "2026-12-15",
     "date": "2026-12-15",
     "track": "Airplanes",

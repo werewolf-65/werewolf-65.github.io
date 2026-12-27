@@ -12,4 +12,4 @@ facts:
     href: 'https://www.instagram.com/corazon__clickz/'
 ---
 
-Figuring myself out..
+Curious. Resilient. Likes to get under the hood of things.
