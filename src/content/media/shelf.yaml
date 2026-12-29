@@ -1,6 +1,11 @@
 # Reading & watching. kind: book | film | series. `by` and `note` are optional.
 # Every item needs a unique id. Order here is the order on the page.
-- id: 1
+- id: agggtm_0
+  title: "A Good Girl's Guide to Murder"
+  kind: book
+  by: "Holly Jackson"
+  note: ".."
+- id: met_0
   title: "Metamorphosis"
   kind: book
   by: "Franz Kafka"
@@ -9,6 +14,10 @@
   title: "Kafka On the Shore"
   kind: book
   by: "Haruki Murakami"
+- id: csl_0
+  title: "Crazy Stupid Love"
+  kind: film
+  note: "Overdramatic but fun"
 - id: sample-film-0
   title: "Holiday"
   kind: film

@@ -4,7 +4,7 @@ facts:
   - label: Based in
     value: 'Pokhara'
   - label: Day job
-    value: 'L3 Support Engineer at Guardsix'
+    value: 'L3 Solutions Engineer at Guardsix'
   - label: Off the clock
     value: 'Guitar, Photography, Reading, Writing, Movies and anime, Travel, Long walks, Football, Table Tennis'
   - label: Say hello
