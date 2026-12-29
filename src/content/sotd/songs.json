@@ -1,5 +1,15 @@
 [
   {
+    "id": "2026-12-29",
+    "date": "2026-12-29",
+    "track": "On Melancholy Hill",
+    "artist": "Gorillaz",
+    "album": "",
+    "note": "Sample entry: replace with your own line on why this song is playing today.",
+    "spotify": "https://music.youtube.com/watch?v=k1X1YdEYFCo",
+    "embed": false
+  },
+  {
     "id": "2026-12-27",
     "date": "2026-12-27",
     "track": "How can I tell you",
